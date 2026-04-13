@@ -1,0 +1,161 @@
+﻿<Window x:Class="simplex_solver.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:simplex_solver"
+        mc:Ignorable="d"
+        Background = "#FFF0F5"
+        Title="Симплекс-метод" Height="820" Width="1250" ResizeMode="CanResize">
+
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="380"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- =======================
+             ЛЕВАЯ ПАНЕЛЬ УПРАВЛЕНИЯ
+             ======================= -->
+        <Border BorderBrush="#CCCCCC"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="12"
+                Background="#F7F7F7"
+                Margin="0,0,15,0">
+
+            <StackPanel>
+
+                <TextBlock Text="Параметры задачи"
+                           FontWeight="Bold"
+                           FontSize="17"
+                           Margin="0,0,0,12"/>
+
+                <!-- n -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Количество переменных n:"
+                               Width="200"
+                               VerticalAlignment="Center"/>
+                    <TextBox Name="TxtN"
+                             Width="80"
+                             Text="3"/>
+                </StackPanel>
+
+                <!-- m -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <TextBlock Text="Количество ограничений m:"
+                               Width="200"
+                               VerticalAlignment="Center"/>
+                    <TextBox Name="TxtM"
+                             Width="80"
+                             Text="4"/>
+                </StackPanel>
+
+                <!-- Кнопки -->
+                <Button Content="Создать матрицу"
+                        Name="BtnCreate"
+                        Height="40"
+                        Style="{StaticResource MatrixButton}"
+                        Margin="0,0,0,10"
+                        Click="BtnCreate_Click"/>
+
+                <Separator Margin="0,15,0,15"/>
+
+                <Button Content="Решить симплекс-методом"
+                        Name="BtnSolve"
+                        Height="45"
+                        Style="{StaticResource MethodButton}"
+                        Margin="0,0,0,8"
+                        Click="BtnSolve_Click"/>
+
+                <Button Content="Заполнить пример"
+                        Name="BtnExample"
+                        Height="45"
+                        Style="{StaticResource VariantButton}"
+                        Margin="0,0,0,10"
+                        Click="BtnExample_Click"/>
+
+                <Button Content="Очистить"
+                        Name="BtnClear"
+                        Height="40"
+                        Style="{StaticResource CleanButton}"
+                        Click="BtnClear_Click"/>
+
+            </StackPanel>
+
+        </Border>
+
+        <!-- =======================
+             ПРАВАЯ ПАНЕЛЬ (ДАННЫЕ+ЛОГ)
+             ======================= -->
+        <ScrollViewer Grid.Column="1"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Auto">
+
+            <StackPanel>
+
+                <!-- Матрица -->
+                <TextBlock Text="Матрица коэффициентов A, B и Cj"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Margin="0,0,0,10"/>
+
+                <Border BorderBrush="#CCCCCC"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10"
+                        Background="#FAFAFA"
+                        Margin="0,0,0,20">
+
+                    <Grid Name="GridMatrix"
+                          Background="#EEEEEE"
+                          Margin="0"/>
+                </Border>
+
+
+                <!-- ЛОГ -->
+                <TextBlock Text="Ход симплекс-метода"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Margin="0,0,0,6"/>
+
+                <Border BorderBrush="#CCCCCC"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="8"
+                        Background="White"
+                        Margin="0,0,0,20">
+
+                    <TextBox Name="TxtLog"
+                             Height="330"
+                             FontFamily="Consolas"
+                             FontSize="13"
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto"
+                             AcceptsReturn="True"/>
+                </Border>
+
+                <!-- РЕЗУЛЬТАТ -->
+                <TextBlock Text="Результат"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Margin="0,0,0,6"/>
+
+                <Border BorderBrush="#CCCCCC"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="10"
+                        Background="#F0FFF0">
+
+                    <TextBlock Name="TxtResult"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               TextWrapping="Wrap"/>
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+    </Grid>
+</Window>

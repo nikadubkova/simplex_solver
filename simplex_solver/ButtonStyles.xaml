@@ -1,0 +1,80 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 🌿 Основной стиль для всех кнопок -->
+    <Style x:Key="BaseButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="#4CAF50"/>
+        <!-- Зелёный -->
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Padding" Value="8,5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="4"/>
+        <Setter Property="Cursor" Value="Hand"/>
+
+        <!-- 🟢 Сама форма кнопки -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border 
+                        x:Name="border"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="6"
+                        Padding="{TemplateBinding Padding}"
+                        BorderThickness="0">
+                        <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <!-- При наведении -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#AFEEEE"/>
+                        </Trigger>
+                        <!-- При нажатии -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#87CEEB"/>
+                        </Trigger>
+                        <!-- Когда отключена -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="border" Property="Background" Value="#BDBDBD"/>
+                            <Setter Property="Foreground" Value="#EEEEEE"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- 🌊 Дополнительные стили на основе базового -->
+    <Style x:Key="MethodButton" BasedOn="{StaticResource BaseButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="#DDA0DD"/>
+        <Setter Property="Foreground" Value="White"/>
+        <!-- Выбор метода -->
+    </Style>
+
+    <Style x:Key="BoldButton" BasedOn="{StaticResource BaseButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="#DA70D6"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <!-- Жирный -->
+    </Style>
+
+    <Style x:Key="CleanButton" BasedOn="{StaticResource BaseButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="#B0C4DE"/>
+        <Setter Property="Foreground" Value="White"/>
+        <!-- Очистить -->
+    </Style>
+
+    <Style x:Key="MatrixButton" BasedOn="{StaticResource BaseButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="#84cdfa"/>
+        <Setter Property="Foreground" Value="White"/>
+        <!-- Создать матрицу -->
+    </Style>
+
+    <Style x:Key="VariantButton" BasedOn="{StaticResource BaseButtonStyle}" TargetType="Button">
+        <Setter Property="Background" Value="#e0b0ff"/>
+        <Setter Property="Foreground" Value="White"/>
+        <!-- Мой вариант -->
+    </Style>
+
+</ResourceDictionary>
